@@ -1,0 +1,20 @@
+[cleaning]
+repository = "https://github.com/Laura-Martinez-Galindo/proyecto-FAC.git"
+revision = "50d5e41a4bd761b9cebcbb715d368737bf4598e8"
+branch = "main"
+
+[partitioning]
+repository = "https://github.com/Kazzu00/flir-leakage-pipeline.git"
+revision = "45d9609b582d723912971c768b296973f1a6f7a1"
+branch = "feat/oe4-closeout-denoised-20261120"
+
+[panoptic]
+repository = "https://github.com/manugalarza/proyecto-segementacion-panoptica.git"
+revision = "01facb17e363318191e4ae85e7907c899ee3d244"
+branch = "integracion-s1-0"
+comparison_revision = "849a2db71c86ffa4f9a55787c7bd725a06a30209"
+
+[manuscript]
+repository = "https://github.com/manugalarza/documento-proyecto-de-grado.git"
+base = "b81c00d3b508b261e81f37346df8a2ca0dece46a"
+branch = "feat/integrated-pipeline-oe5-final"

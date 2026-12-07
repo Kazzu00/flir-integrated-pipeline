@@ -172,7 +172,7 @@ def main():
     )
     for ax in axes:
         ax.axis("off")
-    fig.suptitle("Retrospective development example ? private", fontweight="bold")
+    fig.suptitle("Private retrospective development example", fontweight="bold")
     save(fig, "02_paired_panoptic_example")
 
     fig, ax = plt.subplots(figsize=(8.6, 2.5))

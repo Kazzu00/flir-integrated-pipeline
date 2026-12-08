@@ -44,7 +44,7 @@ Use a clean clone with Python 3.11, Git and uv. The core environment contains Pi
 uv sync --locked
 uv run --locked python -m flir_integrated.console --help
 uv run --locked python -m flir_integrated.console doctor
-uv run --offline --locked pytest -q
+uv run --offline --locked python -m pytest -q
 ```
 
 The console entry point is `flir-integrated`. Module invocation is equivalent and works on the Windows host where application control blocks the generated launcher. [Quick start](QUICKSTART.md) · [Full CLI](docs/cli-reference.md)

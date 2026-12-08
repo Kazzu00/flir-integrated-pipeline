@@ -20,6 +20,6 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
       - run: uv run --offline --locked ruff check .
-      - run: uv run --offline --locked pytest -q
+      - run: uv run --offline --locked python -m pytest -q
       - run: uv run --offline --locked python -m flir_integrated.console --help
       - run: uv run --offline --locked python -m flir_integrated.console doctor

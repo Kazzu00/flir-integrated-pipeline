@@ -8,7 +8,7 @@ uv run --locked python -m flir_integrated.console --version
 uv run --locked python -m flir_integrated.console doctor
 ```
 
-On PowerShell, activate the core environment with `. .\.venv\Scripts\Activate.ps1`. On Linux use `source .venv/bin/activate`. Activation is optional with uv. The CLI currently uses the checkout's pinned configs and scripts. If Windows application control blocks the generated console launcher, use module invocation.
+On PowerShell, activate the core environment with `. .\.venv\Scripts\Activate.ps1`. On Linux use `source .venv/bin/activate`. Activation is optional with uv. The CLI currently uses the checkout's pinned configs and scripts. If Windows application control blocks a generated launcher, use module invocation. Run the tests as `uv run --offline --locked python -m pytest -q`.
 
 Keep an isolated vision environment and configure the interpreter with the `python` setting. The validated local CPU environment used Python 3.11.9, torch 2.7.1+cpu, torchvision 0.22.1+cpu, NumPy 2.4.6, opencv-python-headless 4.11.0.86 and Pillow 13.0.0. The vintage archive has an `ENVIRONMENT_LOCK.txt` for the full environment. Install compatible platform wheels from the package sources available to your institution. Use the public development pins in [components.toml](../configs/components.toml) to acquire upstream repos, then check their native setup instructions. Use the CPU index for the archived CPU builds and a separate CUDA environment for CUDA.
 

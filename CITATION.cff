@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite this version when using or extending the integration software."
+title: FLIR Integrated Pipeline
+type: software
+version: 0.1.0
+authors:
+  - family-names: Martínez Galindo
+    given-names: Laura Fernanda
+  - family-names: Solórzano Díaz
+    given-names: Jorge Eduardo
+  - family-names: Galarza Velasco
+    given-names: Manuela

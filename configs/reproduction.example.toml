@@ -1,0 +1,17 @@
+# Copy to reproduction.local.toml. Paths are relative to this file.
+archive = "../private/oe5-archive"
+handoff = "../private/handoff"
+payload = "../private/manuela-payload"
+oe4 = "../private/oe4"
+reference = "../private/integrated_manifest.json"
+cleaning_repo = "../upstream/proyecto-FAC"
+panoptic_repo = "../upstream/proyecto-segementacion-panoptica"
+videos = "../private/videos"
+# Windows spelling. Linux uses ../.venv-vision/bin/python.
+python = "../.venv-vision/Scripts/python.exe"
+output = "../artifacts"
+freeze_sha256 = ""
+spec_sha256 = ""
+handoff_sha256 = ""
+oe4_receipt_sha256 = ""
+reference_sha256 = ""

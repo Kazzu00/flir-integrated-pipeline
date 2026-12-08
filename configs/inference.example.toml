@@ -1,0 +1,8 @@
+# Copy to inference.local.toml and use an authorised checkpoint and input.
+panoptic_repo = "../upstream/proyecto-segementacion-panoptica"
+python = "../.venv-vision/Scripts/python.exe"
+checkpoint = "../private/model.pt"
+checkpoint_sha256 = ""
+device = "cpu"
+output = "../artifacts"
+# Supply --input, --kind and --variant on the command line, or set them here.

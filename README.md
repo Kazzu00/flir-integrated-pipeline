@@ -1,31 +1,62 @@
-# FLIR integrated pipeline
+# FLIR Integrated Pipeline
 
-Workspace de investigación para verificar entregas congeladas y repetir la integración OE5 sobre la muestra de desarrollo predeclarada por los autores. La unidad de transferencia es el par original/variante. La unidad del entrenamiento histórico de los dos checkpoints es el contenido exacto. Los dos manifiestos tienen procedencias distintas.
+Command-line research software for integrating FLIR pre-processing, leakage-aware dataset development and panoptic segmentation in the study of illegal mining. Version 0.1.0 targets scientific replay and offline research. The research concerns imagery from the Colombian Aerospace Force. The dataset and model deliverables are held separately.
 
-La configuración pública fija los cuatro repositorios en [components.toml](configs/components.toml). Los recibos privados, resultados por imagen y paquetes editoriales se conservan fuera de Git. La entrega local incluye `reports/INTEGRATION_VALIDATION_REPORT.md` y `reports/RUN_MANIFEST.json`.
+## Team and source repositories
 
-## Ejecución en Windows
+| Contributor | Contribution | Repository |
+|---|---|---|
+| Laura Fernanda Martínez Galindo | Video processing, HUD removal and denoising | [proyecto-FAC](https://github.com/Laura-Martinez-Galindo/proyecto-FAC) |
+| Jorge Eduardo Solórzano Díaz | Content identity, visual grouping, leakage audits and dataset partitioning | [flir-leakage-pipeline](https://github.com/Kazzu00/flir-leakage-pipeline) |
+| Manuela Galarza Velasco | Panoptic detection, instance decoding, segmentation and fusion | [proyecto-segementacion-panoptica](https://github.com/manugalarza/proyecto-segementacion-panoptica) |
 
-Desde este directorio, use Python 3.11 y los montajes privados de la investigación. `study.local.toml` contiene los digests de referencia de la entrega local. El archivo no debe regenerarse a partir de entradas dudosas. El entorno de los modelos pertenece a la entrega nativa OE5. Sus especificaciones congeladas resuelven rutas absolutas del productor y exigen los bytes originales.
+[Component pins](configs/components.toml) record the exact revisions. The integration distributes orchestration and contracts. Each upstream retains its authorship and terms. The [group manuscript repository](https://github.com/manugalarza/documento-proyecto-de-grado) holds the academic account.
 
-```powershell
-uv sync --locked
-. ./scripts/mount-example.ps1
-uv run --locked ruff check .
-uv run --locked pytest -q
-uv run --locked python -m flir_integrated.cli doctor --config study.local.toml
-uv run --locked python -m flir_integrated.cli audit --config study.local.toml --dry-run
-uv run --locked python -m flir_integrated.cli run --config study.local.toml
+## Architecture
+
+```mermaid
+flowchart TD
+  subgraph Development
+    D[Authorised collection] --> X[Identity and variant receipts]
+    X --> G[Visual embeddings and grouping]
+    G --> S[Group-aware partition and protected test]
+    S --> P[Prepare annotations and evaluate with reference data]
+  end
+  subgraph Inference
+    I[Image or video with declared variant] --> F[Decode and sample video when needed]
+    F --> M[Pinned Panoptic FCN preprocessing and checkpoint]
+    M --> O[Instance decoding and native fusion]
+    O --> R[Maps and checksummed manifest]
+  end
+  subgraph Scientific replay
+    A[Frozen original and no-HUD views plus source videos]
+    A --> V[Check lineage, groups and split receipts]
+    V --> M
+    R --> H[Compare the eight original map digests]
+  end
 ```
 
-`run` crea un directorio con UUID, comprueba ambos checkpoints, valida las parejas y ejecuta el productor semántico archivado en un proceso por modelo. `verify --replay DIRECTORIO` valida las mismas salidas ya existentes. `run --resume DIRECTORIO` reutiliza cada brazo completo que concuerda con la evidencia congelada y recalcula los restantes en una ejecución nueva. Un fallo conserva un manifiesto y las salidas parciales. En un sistema que permite ejecutar el lanzador generado por Python, `flir-integrated` y `python -m flir_integrated.cli` ofrecen la misma interfaz.
+## Install and run
 
-La auditoría de paquetes, la verificación C10, la decodificación y fusión retrospectivas sobre los cuatro inputs, las figuras y la compilación usan los comandos documentados en `reports/REPRODUCIBILITY_REPORT.md`. Cada corrida de fusión conserva modelo, muestra, dimensiones, IDs y hashes. Las salidas de prueba se guardan en el espacio privado. El tiempo de inferencia se mide por modelo, sin extrapolarlo al vídeo completo.
+Use a clean clone with Python 3.11, Git and uv. The core environment contains Pillow and tooling. The native inference environment is isolated and must provide the authorised weights and the compatible CPU or CUDA PyTorch stack. [Installation](docs/installation.md)
 
-## Interfaces
+```console
+uv sync --locked
+uv run --locked python -m flir_integrated.console --help
+uv run --locked python -m flir_integrated.console doctor
+uv run --offline --locked pytest -q
+```
 
-- Laura aporta los vídeos, el registro de régimen anterior al borrado del HUD y las variantes. El adaptador consume las correspondencias documentadas y verifica píxeles y hashes.
-- Jorge aporta las identidades, las asignaciones y el test congelado. La auditoría lee las decisiones existentes y contrasta los grupos. Los agregados YOLO y los manifiestos efectivos A/B se validan por separado.
-- Manuela aporta el checkpoint, el preprocesamiento del modelo, el decodificador y la fusión. El ejecutor llama al código nativo fijado sobre la muestra OE5. La regla histórica de superposición del baseline y los pesos ResNet-18 tienen un alcance distinto al estudio final sobre máscaras manuales.
+The console entry point is `flir-integrated`. Module invocation is equivalent and works on the Windows host where application control blocks the generated launcher. [Quick start](QUICKSTART.md) · [Full CLI](docs/cli-reference.md)
 
-Los datos institucionales, el test, las variantes, los checkpoints y las figuras de casos permanecen en almacenamiento autorizado. No se requiere acceso a ellos para ejecutar los tests sintéticos.
+- **Scientific reproduction.** Mount the archived evidence, checkpoints, frame views, videos and reference manifest. Populate the local TOML from the example and run `uv run --locked python -m flir_integrated.console reproduce --config configs/reproduction.local.toml`. The verification covers provenance, semantic tensors and fused-map digests. [Reproduction protocol](docs/reproduction.md)
+- **Development.** Call the pinned native embedding, clustering, splitting or panoptic dataset/evaluation stages with their original arguments. The integrator records the invocation and native log. Chaining the outputs into a new protected experiment remains a methodological task. [CLI reference](docs/cli-reference.md)
+- **Inference.** Declare an input image or video, its variant and a pinned checkpoint. The inference command accepts original pixels and previously processed pixels, decodes videos with OpenCV, and uses the native decoder and fusion. Automatic HUD removal and denoising require the original cleaning resources and an adapter for deployment. [Configuration](docs/configuration.md) · [Limitations](docs/limitations.md)
+
+Each run creates a unique directory with resolved settings, a checksummed manifest and the artifacts actually produced. Inference exports native uint32 arrays and a taxonomy. Absolute paths in run receipts are local provenance. [Data contracts](docs/data-contracts.md)
+
+## Evidence and data access
+
+The scientific replay is a functional check on four development views from two verified pairs. The archived weights and published methodology belong to their original experimental populations. Read the independent comparison and follow the original protected-test protocol for any new evaluation. Public CI exercises synthetic contracts and checksums, with no FLIR assets, checkpoints or GPU. [Reproduction](docs/reproduction.md) · [Hypatia](docs/hypatia.md)
+
+The [citation file](CITATION.cff) lists the three thesis authors. We acknowledge the Colombian Aerospace Force and Universidad de los Andes in the context of the study and its data governance.

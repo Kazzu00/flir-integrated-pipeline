@@ -1,0 +1,4 @@
+# Copy to development.local.toml. Choose the interpreter for the stage's upstream.
+jorge_repo = "../upstream/flir-leakage-pipeline"
+python = "../upstream/flir-leakage-pipeline/.venv/Scripts/python.exe"
+output = "../artifacts"

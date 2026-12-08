@@ -413,6 +413,12 @@ def parser():
     )
     run.add_argument("--stage", choices=list(DEVELOPMENT) + ["data extract"])
     vision_options(run)
+    cleaning = sub.add_parser("cleaning", help="Laura's native clip cleaning")
+    clean_sub = cleaning.add_subparsers(dest="stage", required=True)
+    for stage in ("masks", "hud", "denoise", "run"):
+        child = common(clean_sub.add_parser(stage))
+        if stage == "denoise":
+            child.add_argument("--hud-run", type=Path, required=True)
     for group, options in {
         "data": ["audit", "extract"],
         "grouping": ["extract", "cluster"],
@@ -455,6 +461,13 @@ def main():
             return 0
         if op in ("verify", "report", "status"):
             print(json.dumps(verify_report(opts.directory), indent=2))
+            return 0
+        if op == "cleaning":
+            from .cleaning import main as run_cleaning
+
+            if opts.config is None:
+                raise ValueError("cleaning requires --config")
+            run_cleaning(opts)
             return 0
         cfg = config(opts)
         if op == "doctor":

@@ -1,0 +1,46 @@
+# Local resource contract for Laura's pinned cleaner. Paths relative to this TOML.
+[clip]
+video_id = "video1"
+video = "../private/original.mp4"
+video_sha256 = ""
+first_frame = 1000     # Zero-based in the original video
+count = 12             # Frames for denoising and inference
+context = 10           # Real contiguous frames on each side
+
+[laura]
+repo = "../upstream/proyecto-FAC"
+python = "../.venv-vision/Scripts/python.exe"
+recipe = "../private/producer-recipe.json"
+recipe_sha256 = ""
+
+[propainter]
+repo = "../upstream/ProPainter"
+revision = ""           # Full SHA of the producer's revision
+weights_dir = "../private/propainter/weights"
+gpus = [0]
+
+[propainter.weight_sha256]
+"raft-things.pth" = ""
+"recurrent_flow_completion.pth" = ""
+"ProPainter.pth" = ""
+
+[denoise]
+device = "cuda"
+tile = 512
+overlap = 48
+amp = true
+
+[denoisers.HDEO_HAZE]
+checkpoint = "../private/cache/denoising/HDEO_HAZE/cvfsid_f2/modelo.pt"
+checkpoint_sha256 = ""
+
+# Add [denoisers.HDEO_DDE_HAZE] and [denoisers.HDEO_DDE] for clips in those regimes.
+
+[panoptic]
+repo = "../upstream/proyecto-segementacion-panoptica"
+python = "../.venv-vision/Scripts/python.exe"
+device = "cpu"
+checkpoint = "../private/denoised-epoch_150.pt"
+checkpoint_sha256 = ""
+compatibility = "../private/denoised-checkpoint-contract.json"
+compatibility_sha256 = ""

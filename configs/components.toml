@@ -13,6 +13,10 @@ repository = "https://github.com/manugalarza/proyecto-segementacion-panoptica.gi
 revision = "01facb17e363318191e4ae85e7907c899ee3d244"
 branch = "integracion-s1-0"
 comparison_revision = "849a2db71c86ffa4f9a55787c7bd725a06a30209"
+# Final component (C10 partition, ResNet-50 COCO): used by inference and development stages.
+# "revision" above stays as the frozen S1-0 code for the byte-level scientific replay.
+final_revision = "379f25c8088ff3bd9129b4339c2eb6feaf3700c1"
+final_branch = "main"
 
 [manuscript]
 repository = "https://github.com/manugalarza/documento-proyecto-de-grado.git"

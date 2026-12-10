@@ -10,7 +10,7 @@ Command-line research software for integrating FLIR pre-processing, leakage-awar
 | Jorge Eduardo Solórzano Díaz | Content identity, visual grouping, leakage audits and dataset partitioning | [flir-leakage-pipeline](https://github.com/Kazzu00/flir-leakage-pipeline) |
 | Manuela Galarza Velasco | Panoptic detection, instance decoding, segmentation and fusion | [proyecto-segementacion-panoptica](https://github.com/manugalarza/proyecto-segementacion-panoptica) |
 
-[Component pins](configs/components.toml) record the exact revisions. The integration distributes orchestration and contracts. Each upstream retains its authorship and terms. The [group manuscript repository](https://github.com/manugalarza/documento-proyecto-de-grado) holds the academic account.
+[Component pins](configs/components.toml) record the exact revisions. The panoptic component has two: the frozen S1-0 revision, used only by the scientific replay, and the final revision (C10 partition, ResNet-50 COCO), used by inference and development stages. The integration distributes orchestration and contracts. Each upstream retains its authorship and terms. The [group manuscript repository](https://github.com/manugalarza/documento-proyecto-de-grado) holds the academic account.
 
 ## Architecture
 

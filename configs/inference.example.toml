@@ -1,8 +1,10 @@
 # Copy to inference.local.toml and use an authorised checkpoint and input.
 panoptic_repo = "../upstream/proyecto-segementacion-panoptica"
 python = "../.venv-vision/Scripts/python.exe"
+# Final model: ResNet-50 COCO trained on C10 completo, seed 0 (checkpoints_nuevo_lau_hud/resnet50_coco_aug/epoch_150.pt).
 checkpoint = "../private/model.pt"
-checkpoint_sha256 = ""
+# SHA-256 of the final checkpoint above.
+checkpoint_sha256 = "15aff283394954f5fed423f211ed9d3c16657a0c22bb2ee29574359b227c67f0"
 device = "cpu"
 output = "../artifacts"
 # Supply --input, --kind and --variant on the command line, or set them here.

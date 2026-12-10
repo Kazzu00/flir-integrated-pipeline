@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Pin the final panoptic revision (`final_revision`, C10 partition, ResNet-50 COCO) for inference and development stages; the frozen S1-0 revision remains bound to the scientific replay.
+- Record the SHA-256 of the final checkpoint in the inference example and the measured CUDA inference time in the limitations.
+
 ## 0.1.0
 
 - Preserve the historical PowerShell study and add a single console entry point for reproduction, offline inference and delegated experimental stages.

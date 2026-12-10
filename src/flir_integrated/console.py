@@ -17,7 +17,10 @@ from .runtime import command, execution, git_source, note, sha, worker_env
 
 ROOT = Path(__file__).resolve().parents[2]
 PINS = tomllib.loads((ROOT / "configs/components.toml").read_text(encoding="utf-8"))
+# Frozen S1-0 revision: only for the byte-level scientific replay.
 NATIVE = PINS["panoptic"]["revision"]
+# Final revision (C10 partition, ResNet-50 COCO): inference and development stages.
+FINAL = PINS["panoptic"]["final_revision"]
 JORGE = PINS["partitioning"]["revision"]
 DEVELOPMENT = {
     "grouping extract": ("jorge", ("features", "extract")),
@@ -92,6 +95,11 @@ def config(args):
     cfg.setdefault("output", str(Path("artifacts").resolve()))
     cfg.setdefault("python", sys.executable)
     cfg.setdefault("device", "cpu")
+    return cfg
+
+
+def frozen(cfg):
+    """The scientific replay always reads the frozen S1-0 panoptic revision."""
     cfg.setdefault("panoptic_revision", NATIVE)
     return cfg
 
@@ -180,16 +188,16 @@ def vision(cfg, stage, args):
         )
     if cfg["device"] not in ("cpu", "cuda"):
         raise ValueError("device must be cpu or cuda")
-    if cfg["panoptic_revision"] != NATIVE:
-        raise ValueError(f"The current adapter is bound to {NATIVE}")
-    revision(cfg["panoptic_repo"], NATIVE)
+    if cfg.get("panoptic_revision", FINAL) != FINAL:
+        raise ValueError(f"Inference is bound to the final panoptic revision {FINAL}")
+    revision(cfg["panoptic_repo"], FINAL)
     if args.dry_run:
         note(
             stage,
             "Input and weights verified. Planned native inference using supplied pixels",
         )
         return
-    with git_source(cfg["panoptic_repo"], NATIVE) as native:
+    with git_source(cfg["panoptic_repo"], FINAL) as native:
         argv.extend(
             [
                 "--source",
@@ -199,7 +207,7 @@ def vision(cfg, stage, args):
                 "--checkpoint-sha256",
                 cfg["checkpoint_sha256"],
                 "--revision",
-                NATIVE,
+                FINAL,
                 "--variant",
                 cfg["variant"],
                 "--device",
@@ -254,6 +262,7 @@ def doctor(cfg):
         errors.append("output")
     for key, rev in (
         ("panoptic_repo", NATIVE),
+        ("panoptic_repo", FINAL),
         ("cleaning_repo", PINS["cleaning"]["revision"]),
         ("jorge_repo", JORGE),
     ):
@@ -300,7 +309,7 @@ def doctor(cfg):
         errors.append("CUDA not available")
     if "archive" in cfg:
         try:
-            validated_inputs(cfg)
+            validated_inputs(frozen(cfg))
         except (ValueError, KeyError, OSError, TypeError) as exc:
             errors.append(f"Reproduction evidence: {exc}")
     results["errors"] = errors
@@ -350,7 +359,7 @@ def native_command(cfg, name, arguments, opts):
                 {
                     "native_argv": arguments,
                     "repo": repo,
-                    "revision": JORGE if owner == "jorge" else NATIVE,
+                    "revision": JORGE if owner == "jorge" else FINAL,
                 },
             ) as (out, report):
                 command(
@@ -366,8 +375,8 @@ def native_command(cfg, name, arguments, opts):
         revision(repo, JORGE, checked_out=True)
         execute(Path(repo))
     else:
-        revision(repo, NATIVE)
-        with git_source(repo, NATIVE) as source:
+        revision(repo, FINAL)
+        with git_source(repo, FINAL) as source:
             execute(source)
 
 
@@ -483,18 +492,18 @@ def main():
                     "reference_sha256",
                 ),
             )
-            if cfg["panoptic_revision"] != NATIVE:
-                raise ValueError(f"The current adapter is bound to {NATIVE}")
+            if cfg.get("panoptic_revision", NATIVE) != NATIVE:
+                raise ValueError(f"The scientific replay is bound to {NATIVE}")
             revision(cfg["panoptic_repo"], NATIVE)
             revision(cfg["cleaning_repo"], PINS["cleaning"]["revision"])
             if opts.dry_run:
-                validated_inputs(cfg)
+                validated_inputs(frozen(cfg))
                 note(
                     op,
                     "Frozen inputs verified. Planned source lineage and panoptic replay",
                 )
             else:
-                reproduce(cfg, opts.verbose)
+                reproduce(frozen(cfg), opts.verbose)
         elif op == "data" and opts.stage == "audit":
             need(
                 cfg,
@@ -520,11 +529,11 @@ def main():
                 ),
             )
             if opts.dry_run:
-                validated_inputs(cfg)
+                validated_inputs(frozen(cfg))
                 note(op, "Frozen audit inputs verified")
                 return 0
             with execution(cfg["output"], "audit", cfg) as (_out, report):
-                rows, selected, assignment, *_ = validated_inputs(cfg)
+                rows, selected, assignment, *_ = validated_inputs(frozen(cfg))
                 report.update(
                     views=len(rows), selected=len(selected), assignment=assignment
                 )

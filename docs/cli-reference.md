@@ -16,6 +16,7 @@ Every example uses the Python entry point that also backs `flir-integrated`. Pat
 | `panoptic evaluate` | Run Manuela's `evaluate panoptic-quality` on paired per-class NPZ inputs. |
 | `reproduce --config FILE` | Replay native inference with both archived checkpoints and check all eight outputs. |
 | `run --mode reproduction\|development\|inference` | Select reproduction, one development command via `--stage`, or image/video inference. |
+| `ui [--port N] [--no-browser]` | Open the local Streamlit interface on 127.0.0.1. It calls the cleaning, panoptic and verify commands, dry-run first. See the README section "Interfaz web". |
 | `status DIRECTORY`, `verify DIRECTORY`, `report DIRECTORY` | Verify all files listed in a completed run manifest and print its result summary. |
 
 `--output` selects the run parent. `--verbose` echoes captured upstream progress where available. `--dry-run` validates configured prerequisites and prints the operation. For delegated tools it validates the checkout and reports the forwarded arguments. Original tools validate their own inputs during execution. Codes are 0 for success, 1 for runtime/resource errors and 2 for parser misuse. The historical module provides its own four commands and resumes independently verified semantic arms via `run --resume DIRECTORY`.

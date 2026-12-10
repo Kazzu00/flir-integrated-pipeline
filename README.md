@@ -55,6 +55,18 @@ The console entry point is `flir-integrated`. Module invocation is equivalent an
 
 Each run creates a unique directory with resolved settings, a checksummed manifest and the artifacts actually produced. Inference exports native uint32 arrays and a taxonomy. Absolute paths in run receipts are local provenance. [Data contracts](docs/data-contracts.md)
 
+## Interfaz web
+
+La interfaz local usa Streamlit y escucha solo en 127.0.0.1. Se abre con:
+
+```console
+uv run --locked python -m flir_integrated.console ui
+```
+
+Elige un TOML local de limpieza (por ejemplo `configs/cleaning.local.toml`), el video, el frame inicial y la cantidad. La interfaz escribe un TOML derivado `*.ui.local.toml` junto al elegido y llama a los comandos existentes `cleaning masks`, `cleaning hud`, `cleaning denoise`, `cleaning run`, `panoptic infer` y `verify`. Cada etapa corre primero con `--dry-run` y la pantalla lista los recursos que faltan. No reimplementa ninguna etapa.
+
+Pantallas: video y ventana de frames; progreso y log de cada etapa; tabla de regímenes por frame con las etiquetas A, B y C, con aviso cuando un régimen es desconocido o minoritario; comparación de original, sin HUD, limpio y panóptico superpuesto; reporte de calidad sin etiquetas (porcentaje de HUD quitado, reducción de grano, bordes conservados p25 con meta mayor o igual a 0,8 y ΔE, calculados con las funciones de proyecto-FAC en su entorno); enlace al manifiesto y resultado de `verify`. Las corridas quedan en `artifacts/ui`, y los frames, máscaras, mapas, pesos y logs no se versionan.
+
 ## Evidence and data access
 
 The scientific replay is a functional check on four development views from two verified pairs. The archived weights and published methodology belong to their original experimental populations. Read the independent comparison and follow the original protected-test protocol for any new evaluation. Public CI exercises synthetic contracts and checksums, with no FLIR assets, checkpoints or GPU. [Reproduction](docs/reproduction.md) · [Hypatia](docs/hypatia.md)

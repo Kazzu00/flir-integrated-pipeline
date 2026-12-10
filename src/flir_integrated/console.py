@@ -382,6 +382,9 @@ def parser():
     init = sub.add_parser("init", help="Copy a versioned template to a new local TOML")
     init.add_argument("workflow", choices=["reproduction", "inference", "development"])
     init.add_argument("--destination", type=Path)
+    ui = sub.add_parser("ui", help="Open the local web interface on 127.0.0.1")
+    ui.add_argument("--port", type=int, default=8501)
+    ui.add_argument("--no-browser", action="store_true")
 
     def common(q):
         q.add_argument("--config", type=Path)
@@ -459,6 +462,10 @@ def main():
                 stream.write(template.read_text(encoding="utf-8"))
             print(destination.resolve())
             return 0
+        if op == "ui":
+            from .webui import launch
+
+            return launch(opts.port, not opts.no_browser)
         if op in ("verify", "report", "status"):
             print(json.dumps(verify_report(opts.directory), indent=2))
             return 0

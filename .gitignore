@@ -28,3 +28,16 @@ outputs/
 *.tar
 *.log
 .env.*
+# Local web interface: derived TOMLs, logs, frames, masks and maps stay local
+*.ui.local.toml
+ui-logs/
+.streamlit/
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.bmp
+*.webp
+*.onnx
+*.bin

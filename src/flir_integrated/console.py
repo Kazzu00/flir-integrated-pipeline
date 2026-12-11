@@ -391,6 +391,9 @@ def parser():
     init = sub.add_parser("init", help="Copy a versioned template to a new local TOML")
     init.add_argument("workflow", choices=["reproduction", "inference", "development"])
     init.add_argument("--destination", type=Path)
+    ui = sub.add_parser("ui", help="Open the local web interface on 127.0.0.1")
+    ui.add_argument("--port", type=int, default=8501)
+    ui.add_argument("--no-browser", action="store_true")
 
     def common(q):
         q.add_argument("--config", type=Path)
@@ -422,6 +425,12 @@ def parser():
     )
     run.add_argument("--stage", choices=list(DEVELOPMENT) + ["data extract"])
     vision_options(run)
+    cleaning = sub.add_parser("cleaning", help="Laura's native clip cleaning")
+    clean_sub = cleaning.add_subparsers(dest="stage", required=True)
+    for stage in ("masks", "hud", "denoise", "run"):
+        child = common(clean_sub.add_parser(stage))
+        if stage == "denoise":
+            child.add_argument("--hud-run", type=Path, required=True)
     for group, options in {
         "data": ["audit", "extract"],
         "grouping": ["extract", "cluster"],
@@ -462,8 +471,19 @@ def main():
                 stream.write(template.read_text(encoding="utf-8"))
             print(destination.resolve())
             return 0
+        if op == "ui":
+            from .webui import launch
+
+            return launch(opts.port, not opts.no_browser)
         if op in ("verify", "report", "status"):
             print(json.dumps(verify_report(opts.directory), indent=2))
+            return 0
+        if op == "cleaning":
+            from .cleaning import main as run_cleaning
+
+            if opts.config is None:
+                raise ValueError("cleaning requires --config")
+            run_cleaning(opts)
             return 0
         cfg = config(opts)
         if op == "doctor":
